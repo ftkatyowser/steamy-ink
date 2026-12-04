@@ -323,6 +323,13 @@ hr {
   text-align: right;
 }
 
+/* Small inline picture in the dateline (stand-in weather icon) */
+.dateline-icon {
+  height: 1.5em;
+  width: auto;
+  vertical-align: -0.4em;
+}
+
 .dateline a {
   color: var(--text-secondary);
   text-decoration: none;

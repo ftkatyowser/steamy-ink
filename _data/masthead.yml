@@ -8,4 +8,19 @@
 overlay:
   enabled: true
   image: "/assets/images/misc/steep-masthead-overlay.png"
-  alt: "Super, Terrific, Excellent, Enzo Paper. Complimentary Copy Provided by Enzo."
+  alt: "Super, Terrific, Excellent, Enzo Paper. Making the Drama Since Last Month."
+  # Replaces "Price: 5 coin" in the dateline while the overlay is on
+  price: "Price: Free (You're Welcome)"
+
+  # Dateline stand-ins while the overlay is on. Leave any of these out (or blank)
+  # to get the real value back for just that item.
+  #
+  # The real paper was on Vol. 4, Issue 9 in December 1604. That number is worked
+  # out automatically from the date (assets/js/dateline.js), so nothing is lost:
+  # it comes straight back when "vol" is removed or the overlay is switched off.
+  vol: "Vol. 1, Issue 2"
+  # Replaces the live weather conditions (the real temperature is still shown)
+  weather: "Whatever the Elemental Feels Like"
+  weather_icon: "/assets/images/misc/sun.png"
+  # Replaces the moon-phase emoji (the phase name stays real)
+  moon_emoji: "🐉"

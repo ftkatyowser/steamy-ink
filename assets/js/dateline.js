@@ -8,7 +8,8 @@
   var issueMap = [0, 0, 1, 2, 3, 4, 4, 5, 6, 7, 8, 9];
   var issue = issueMap[month];
   var volEl = document.getElementById('dateline-vol');
-  if (volEl) {
+  // A data-fixed element carries a stand-in from _data/masthead.yml; leave it alone.
+  if (volEl && !volEl.hasAttribute('data-fixed')) {
     volEl.textContent = 'Vol. ' + vol + ', Issue ' + issue;
   }
 
@@ -47,11 +48,17 @@
   var moon = getMoonPhase(now);
   var moonEl = document.getElementById('dateline-moon');
   if (moonEl) {
-    moonEl.textContent = moon.emoji + ' ' + moon.name;
+    // data-emoji (from _data/masthead.yml) swaps the phase emoji; the name stays real.
+    moonEl.textContent = (moonEl.getAttribute('data-emoji') || moon.emoji) + ' ' + moon.name;
   }
 
   // --- Weather (Open-Meteo, Ava NY) ---
   var weatherEl = document.getElementById('dateline-weather');
+  // Stand-in weather from _data/masthead.yml: the wording (and optional picture)
+  // replace the real conditions, but the real temperature is still shown.
+  var standInText = weatherEl ? weatherEl.getAttribute('data-text') : null;
+  var standInImg = weatherEl ? weatherEl.querySelector('img') : null;
+  var standInIcon = standInImg ? standInImg.outerHTML : '';
   var weatherLink = 'https://forecast.weather.gov/MapClick.php?lat=43.418887&lon=-75.47949';
 
   var wmoCodes = {
@@ -124,7 +131,10 @@
     var temp = Math.round(data.current_weather.temperature);
     var code = data.current_weather.weathercode;
     var weather = wmoCodes[code] || { icon: '', text: 'Unknown' };
-    if (weatherEl) {
+    if (weatherEl && standInText) {
+      weatherEl.innerHTML = standInIcon;
+      weatherEl.appendChild(document.createTextNode(' ' + temp + '°F, ' + standInText));
+    } else if (weatherEl) {
       weatherEl.innerHTML = '<a href="' + weatherLink + '" target="_blank" rel="noopener">' + weather.icon + ' ' + temp + '°F, ' + weather.text + '</a>';
     }
     // Sunset time. The API is asked for America/New_York and answers with a naive
@@ -144,7 +154,10 @@
   }
 
   function fallback() {
-    if (weatherEl) {
+    if (weatherEl && standInText) {
+      weatherEl.innerHTML = standInIcon;
+      weatherEl.appendChild(document.createTextNode(' ' + standInText));
+    } else if (weatherEl) {
       weatherEl.innerHTML = '<a href="' + weatherLink + '" target="_blank" rel="noopener">Weather: Look Outside</a>';
     }
   }
