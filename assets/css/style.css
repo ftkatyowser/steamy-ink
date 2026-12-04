@@ -250,6 +250,21 @@ hr {
   margin: 0 auto var(--spacing-xs);
 }
 
+/* Optional image laid over the logo (see _data/masthead.yml) */
+.masthead-logo-link {
+  display: block;
+  position: relative;
+}
+
+.masthead-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
 .masthead-tagline {
   font-family: var(--font-masthead);
   font-style: italic;
@@ -1711,8 +1726,9 @@ hr {
     hyphens: manual;
   }
 
-  .masthead-logo {
+  .masthead-logo-link {
     max-width: 90%;
+    margin: 0 auto;
   }
 
   .headline-item {

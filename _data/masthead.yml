@@ -1,0 +1,11 @@
+# =====================================================
+# MASTHEAD OVERLAY
+# An image "glued" over the top of the masthead logo.
+# It must be the same shape as the logo (1320 x 302) with a transparent background.
+# To take it down, set enabled to false.
+# =====================================================
+
+overlay:
+  enabled: true
+  image: "/assets/images/misc/steep-masthead-overlay.png"
+  alt: "Super, Terrific, Excellent, Enzo Paper. Complimentary Copy Provided by Enzo."
