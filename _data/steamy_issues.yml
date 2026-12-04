@@ -5,18 +5,27 @@
 
 # LATEST ISSUE (shown on homepage)
 latest:
-  date: "November 1604"
-  pdf: "/assets/pdfs/1604/steamy-november-1604.pdf"
-  thumbnail: "/assets/images/thumbnails/1604/steamy-november-1604.png"
+  date: "December 1604"
+  pdf: "/assets/pdfs/1604/steamy-december-1604.pdf"
+  thumbnail: "/assets/images/thumbnails/1604/steamy-december-1604.png"
   headlines:
-          - "Cataclysmic Monster Banished Hopefully Forever"
-          - "The Seven Finally Do Something"
-          - "Yonx Ascends, Takes Helix Away as a First Miracle"
+          - "Ym'gol Armed and Dangerous"
+          - "People Lucky Is Going to Kill"
+          - "Sand vs Hot Sauce"
 
 # ALL ISSUES BY YEAR
 years:
   - year: 1604
     issues:
+      - month: "December"
+        pdf: "/assets/pdfs/1604/steamy-december-1604.pdf"
+        thumbnail: "/assets/images/thumbnails/1604/steamy-december-1604.png"
+        search_keywords: "enzo, steep, super terrific excellent enzo paper, ym'gol, ymgol, armed and dangerous, lucky, kill list, mayor raylen, gardener's grove, fires, nino, weather, elemental, micah, arbor, gerard, cheryl, aunt tilly, catori, trog'zhul, maplewood gazette, saurian, ratfolk, cave drawing, schmimbri, ghost, figurton, spinning jenny, imbri, hot sauce, sand, freelands hot sauce, brownfox, nox, sauce reviews"
+        headlines:
+          - "Ym'gol Armed and Dangerous"
+          - "People Lucky Is Going to Kill"
+          - "Sand vs Hot Sauce"
+
       - month: "November"
         pdf: "/assets/pdfs/1604/steamy-november-1604.pdf"
         thumbnail: "/assets/images/thumbnails/1604/steamy-november-1604.png"

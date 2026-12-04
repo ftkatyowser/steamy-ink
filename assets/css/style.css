@@ -1065,6 +1065,270 @@ hr {
   margin-top: var(--spacing-xs);
 }
 
+/* Side-by-side product review cards (e.g. Sand vs Hot Sauce) */
+.review-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-lg);
+  margin: var(--spacing-lg) 0;
+  clear: both;
+}
+
+.review-card {
+  border: 1px solid var(--border-dark);
+  padding: var(--spacing-md) var(--spacing-lg);
+  background-color: var(--bg-parchment);
+}
+
+/* scoped to beat .blog-post-content h3 / p */
+.blog-post-content .review-card-title {
+  font-family: var(--font-headline);
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-style: normal;
+  text-align: center;
+  margin: 0 0 var(--spacing-md);
+  padding-bottom: var(--spacing-sm);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.blog-post-content .review-card-facts {
+  text-align: left;
+  hyphens: none;
+  line-height: 1.6;
+  margin-bottom: var(--spacing-md);
+}
+
+.blog-post-content .review-card-description {
+  margin-bottom: 0;
+}
+
+/* A 2x2 set of cards with the reviewer's photo sitting over the middle.
+   Each card has a "notch" float in its inner corner, a quarter of the photo's
+   size, so the card text wraps around the photo. */
+.review-cards-photo {
+  --photo-w: 13rem;
+  --photo-h: 16.5rem;
+  --cards-gap: var(--spacing-lg);
+  position: relative;
+  grid-auto-rows: 1fr;
+  gap: var(--cards-gap);
+}
+
+.review-cards-figure {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: var(--photo-w);
+  height: var(--photo-h);
+  padding: var(--spacing-sm);
+  background-color: var(--bg-parchment);
+  border: 1px solid var(--border-dark);
+  text-align: center;
+  z-index: 1;
+}
+
+.review-cards-figure img {
+  display: block;
+  width: 100%;
+  height: calc(100% - 2.4rem);
+  object-fit: cover;
+  object-position: center top;
+}
+
+.review-cards-photo .review-card-notch {
+  display: block;
+  width: calc(var(--photo-w) / 2 - var(--cards-gap) / 2 - var(--spacing-lg) + 0.9rem);
+  height: calc(var(--photo-h) / 2 - var(--cards-gap) / 2 - var(--spacing-md) + 0.5rem);
+}
+
+.review-card-tl .review-card-notch,
+.review-card-bl .review-card-notch { float: right; clear: right; }
+.review-card-tr .review-card-notch,
+.review-card-br .review-card-notch { float: left; clear: left; }
+
+/* Top-row cards: an invisible zero-width float pushes the notch down to the bottom corner */
+.review-cards-photo .review-card-tl::before,
+.review-cards-photo .review-card-tr::before {
+  content: "";
+  width: 0;
+  height: calc(100% - (var(--photo-h) / 2 - var(--cards-gap) / 2 - var(--spacing-md) + 0.5rem));
+}
+.review-cards-photo .review-card-tl::before { float: right; }
+.review-cards-photo .review-card-tr::before { float: left; }
+
+@media (max-width: 700px) {
+  .review-cards {
+    grid-template-columns: 1fr;
+  }
+
+  /* Single column: photo goes back above the cards, no wrapping */
+  .review-cards-photo {
+    grid-auto-rows: auto;
+  }
+
+  .review-cards-figure {
+    position: static;
+    transform: none;
+    margin: 0 auto;
+  }
+
+  .review-cards-photo .review-card-notch,
+  .review-cards-photo .review-card::before {
+    display: none;
+  }
+}
+
+/* Weather report: a header, then one row of period tiles per day */
+.forecast {
+  border: 1px solid var(--border-dark);
+  margin: var(--spacing-lg) 0;
+  background-color: var(--bg-parchment);
+}
+
+.forecast-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-bottom: 3px double var(--border-dark);
+}
+
+.forecast-header-icon {
+  width: 4.5rem;
+  height: auto;
+}
+
+/* scoped to beat .blog-post-content p */
+.blog-post-content .forecast p {
+  margin: 0;
+  text-align: left;
+  hyphens: none;
+}
+
+.blog-post-content .forecast .forecast-title {
+  font-family: var(--font-headline);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.blog-post-content .forecast .forecast-subtitle {
+  font-family: var(--font-nav);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.forecast-day {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  border-top: 1px solid var(--border-light);
+}
+
+.forecast-header + .forecast-day {
+  border-top: none;
+}
+
+.blog-post-content .forecast .forecast-day-name {
+  padding: var(--spacing-md);
+  font-family: var(--font-headline);
+  font-size: 1.15rem;
+  font-weight: 700;
+  background-color: var(--bg-parchment-dark);
+  border-right: 1px solid var(--border-light);
+}
+
+.forecast-day-name span {
+  display: block;
+  font-family: var(--font-nav);
+  font-size: 0.8rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+
+.forecast-periods {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.forecast-period {
+  padding: var(--spacing-sm) var(--spacing-md) var(--spacing-md);
+  text-align: center;
+  border-right: 1px solid var(--border-light);
+}
+
+.forecast-period:nth-child(4) {
+  border-right: none;
+}
+
+.forecast-period img {
+  width: 2.75rem;
+  height: auto;
+  margin: var(--spacing-xs) auto;
+  display: block;
+}
+
+.blog-post-content .forecast .forecast-period-name {
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-red);
+}
+
+.blog-post-content .forecast .forecast-period-text {
+  text-align: center;
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+
+@media (max-width: 700px) {
+  .forecast-day {
+    grid-template-columns: 1fr;
+  }
+
+  .blog-post-content .forecast .forecast-day-name {
+    border-right: none;
+    border-bottom: 1px solid var(--border-light);
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .forecast-day-name span {
+    display: inline;
+    margin-left: var(--spacing-sm);
+  }
+
+  .forecast-periods {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .forecast-period:nth-child(2n) {
+    border-right: none;
+  }
+
+  .forecast-period:nth-child(n+3) {
+    border-top: 1px solid var(--border-light);
+  }
+}
+
+/* A full handwritten note shown as a single centred image */
+.torn-note {
+  margin: var(--spacing-lg) auto;
+  text-align: center;
+}
+
+.torn-note img {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+}
+
 .image-pair {
   display: flex;
   flex-wrap: wrap;

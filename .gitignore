@@ -6,3 +6,4 @@ _site/
 .claude/
 AUDIT.md
 .gitignore
+run.sh
